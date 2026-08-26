@@ -1,0 +1,173 @@
+:root {
+    --brand-pink: #EC4899;
+    --brand-pink-dark: #BE185D;
+    --brand-pink-soft: #FCE7F3;
+
+    --brand-green: #16A34A;
+    --brand-green-dark: #15803D;
+    --brand-green-soft: #DCFCE7;
+
+    --bg-app: #F7F6FA;
+}
+
+body {
+    background: var(--bg-app);
+}
+
+a {
+    color: var(--brand-pink);
+}
+
+a:hover {
+    color: var(--brand-pink-dark);
+}
+
+/* Bandeaux (page publique, invité, application) */
+.site-header,
+.guest-header,
+.app-header {
+    background: var(--brand-pink);
+    color: #fff;
+}
+
+.app-header .navbar-brand {
+    color: #fff;
+    font-weight: 800;
+}
+
+.app-header .nav-link {
+    color: rgba(255, 255, 255, .85) !important;
+}
+
+.app-header .nav-link:hover,
+.app-header .nav-link.active {
+    color: #fff !important;
+}
+
+/* Boutons */
+.btn-brand {
+    background: var(--brand-green);
+    color: #fff;
+    border: none;
+}
+
+.btn-brand:hover {
+    background: var(--brand-green-dark);
+    color: #fff;
+}
+
+.btn-outline-brand {
+    background: transparent;
+    color: var(--brand-pink);
+    border: 2px solid var(--brand-pink);
+}
+
+.btn-outline-brand:hover {
+    background: var(--brand-pink);
+    color: #fff;
+}
+
+/* Champs de formulaire */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--brand-pink);
+    box-shadow: 0 0 0 .2rem rgba(236, 72, 153, .15);
+}
+
+/* Badges type de service */
+.badge-type-nounou {
+    background: var(--brand-green-soft);
+    color: var(--brand-green-dark);
+}
+
+.badge-type-servante {
+    background: var(--brand-pink-soft);
+    color: var(--brand-pink-dark);
+}
+
+/* Photo de profil */
+.avatar-thumb {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.avatar-thumb-placeholder {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--brand-pink-soft);
+    color: var(--brand-pink-dark);
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+.avatar-large {
+    width: 128px;
+    height: 128px;
+    border-radius: 16px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.avatar-large-placeholder {
+    width: 128px;
+    height: 128px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--brand-pink-soft);
+    color: var(--brand-pink-dark);
+    font-size: 3rem;
+    flex-shrink: 0;
+}
+
+/* Notes / avis */
+.stars i {
+    color: #FFB400;
+    font-size: .85rem;
+}
+
+.stars-value {
+    font-weight: 700;
+    margin-left: 4px;
+    font-size: .85rem;
+}
+
+.stars-count {
+    font-size: .8rem;
+    margin-left: 2px;
+}
+
+/* Tarif journalier mis en avant */
+.tarif {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--brand-green-dark);
+}
+
+/* Pagination */
+.page-link {
+    color: var(--brand-pink);
+}
+
+.page-link:hover {
+    color: var(--brand-pink-dark);
+}
+
+.page-item.active .page-link {
+    background-color: var(--brand-pink);
+    border-color: var(--brand-pink);
+}
+
+/* Cases à cocher et boutons radio */
+.form-check-input:checked {
+    background-color: var(--brand-pink);
+    border-color: var(--brand-pink);
+}
