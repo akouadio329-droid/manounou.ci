@@ -7,7 +7,19 @@
     --brand-green-dark: #15803D;
     --brand-green-soft: #DCFCE7;
 
-    --bg-app: #F7F6FA;
+    --brand-amber: #2563EB;
+    --brand-amber-dark: #1D4ED8;
+    --brand-amber-soft: #DBEAFE;
+
+    --brand-violet: #6366F1;
+    --brand-violet-dark: #4338CA;
+    --brand-violet-soft: #E0E7FF;
+
+    --brand-yellow: #FACC15;
+    --brand-yellow-dark: #B45309;
+    --brand-yellow-soft: #FEF9C3;
+
+    --bg-app: #F6F7F8;
 }
 
 body {
@@ -23,11 +35,18 @@ a:hover {
 }
 
 /* Bandeaux (page publique, invité, application) */
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
 .site-header,
 .guest-header,
 .app-header {
-    background: var(--brand-pink);
+    background: #C026D3;
     color: #fff;
+    box-shadow: 0 4px 24px rgba(192, 38, 211, .25);
 }
 
 .app-header .navbar-brand {
@@ -46,25 +65,83 @@ a:hover {
 
 /* Boutons */
 .btn-brand {
-    background: var(--brand-green);
+    background: linear-gradient(135deg, var(--brand-green), var(--brand-green-dark));
     color: #fff;
     border: none;
+    box-shadow: 0 4px 14px rgba(22, 163, 74, .35);
+    transition: filter .15s ease, transform .15s ease, box-shadow .15s ease;
 }
 
 .btn-brand:hover {
-    background: var(--brand-green-dark);
+    background: linear-gradient(135deg, var(--brand-green), var(--brand-green-dark));
+    filter: brightness(1.08);
     color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(22, 163, 74, .4);
+}
+
+.btn-brand:active {
+    transform: scale(.98);
 }
 
 .btn-outline-brand {
     background: transparent;
     color: var(--brand-pink);
     border: 2px solid var(--brand-pink);
+    transition: color .15s ease, border-color .15s ease, transform .15s ease, box-shadow .15s ease;
 }
 
 .btn-outline-brand:hover {
-    background: var(--brand-pink);
+    background: linear-gradient(135deg, var(--brand-pink), var(--brand-pink-dark));
+    border-color: transparent;
     color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(236, 72, 153, .3);
+}
+
+/* Formes colorées décoratives (pages d'accueil / invité) */
+@keyframes blobFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(16px, -20px) scale(1.06); }
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(55px);
+    opacity: .18;
+    z-index: 0;
+    pointer-events: none;
+    animation: blobFloat 10s ease-in-out infinite;
+}
+
+.blob-pink {
+    background: var(--brand-pink);
+    animation-duration: 9s;
+}
+
+.blob-green {
+    background: var(--brand-green);
+    animation-duration: 7s;
+    animation-delay: -2s;
+}
+
+.blob-amber {
+    background: var(--brand-amber);
+    animation-duration: 12s;
+    animation-delay: -5s;
+}
+
+.blob-violet {
+    background: var(--brand-violet);
+    animation-duration: 8s;
+    animation-delay: -4s;
+}
+
+.blob-yellow {
+    background: var(--brand-yellow);
+    animation-duration: 11s;
+    animation-delay: -3s;
 }
 
 /* Champs de formulaire */
@@ -83,6 +160,61 @@ a:hover {
 .badge-type-servante {
     background: var(--brand-pink-soft);
     color: var(--brand-pink-dark);
+}
+
+/* Statut des demandes de contact */
+.badge-attente {
+    background: var(--brand-amber-soft);
+    color: var(--brand-amber-dark);
+}
+
+.badge-acceptee {
+    background: var(--brand-green-soft);
+    color: var(--brand-green-dark);
+}
+
+.badge-refusee {
+    background: #EEF0F2;
+    color: #6C757D;
+}
+
+.badge-terminee {
+    background: var(--brand-violet-soft);
+    color: var(--brand-violet-dark);
+}
+
+.demande-terminee {
+    border-color: var(--brand-violet) !important;
+    background: var(--brand-violet-soft);
+}
+
+.demande-attente {
+    border-color: var(--brand-amber) !important;
+    background: var(--brand-amber-soft);
+}
+
+.demande-acceptee {
+    border-color: var(--brand-green) !important;
+    background: var(--brand-green-soft);
+}
+
+.demande-refusee {
+    border-color: #CBD5E1 !important;
+    background: #F1F3F5;
+}
+
+.welcome-card {
+    background: linear-gradient(135deg, var(--brand-pink-soft), var(--brand-green-soft));
+}
+
+.suggestion-card {
+    border: 2px solid var(--brand-pink-soft);
+    background: #fff;
+    transition: border-color .15s ease;
+}
+
+.suggestion-card:hover {
+    border-color: var(--brand-pink);
 }
 
 /* Photo de profil */
@@ -128,9 +260,58 @@ a:hover {
     flex-shrink: 0;
 }
 
+/* Tuiles de statistiques (tableau de bord) */
+.stat-tile {
+    background: var(--brand-pink-soft);
+    border-left: 4px solid var(--brand-pink);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,.05);
+    height: 100%;
+}
+
+.stat-tile .stat-value {
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--brand-pink-dark);
+}
+
+.stat-tile.stat-amber {
+    background: var(--brand-amber-soft);
+    border-left-color: var(--brand-amber);
+}
+
+.stat-tile.stat-amber .stat-value {
+    color: var(--brand-amber-dark);
+}
+
+.stat-tile.stat-green {
+    background: var(--brand-green-soft);
+    border-left-color: var(--brand-green);
+}
+
+.stat-tile.stat-green .stat-value {
+    color: var(--brand-green-dark);
+}
+
+.stat-tile.stat-yellow {
+    background: var(--brand-yellow-soft);
+    border-left-color: var(--brand-yellow);
+}
+
+.stat-tile.stat-yellow .stat-value {
+    color: var(--brand-yellow-dark);
+}
+
+.stat-tile .stat-label {
+    font-size: .8rem;
+    color: #6c757d;
+}
+
 /* Notes / avis */
 .stars i {
-    color: #FFB400;
+    color: var(--brand-yellow);
     font-size: .85rem;
 }
 
